@@ -1,4 +1,50 @@
-# bitcoin-mcp
+# treasury-mcp
+
+**Bitcoin network + Corporate Treasury tools for AI agents.**
+
+Forked from [`Bortlesboat/bitcoin-mcp`](https://github.com/Bortlesboat/bitcoin-mcp) and extended with 4 Corporate Treasury tools by [Billy Jo (@bjunjo)](https://github.com/bjunjo).
+
+Treasury-MCP gives any AI agent (Claude, Cursor, LangChain) the ability to accurately query Bitcoin treasury company data from primary sources — SEC EDGAR, Metaplanet IR, and a curated baseline of known holdings — without hallucinating.
+
+## New Treasury Tools (4 added on top of the original 49)
+
+| Tool | Description |
+| :--- | :--- |
+| `get_treasury_companies` | List all tracked Bitcoin treasury companies |
+| `get_treasury_holdings` | BTC holdings, avg cost, USD/KRW value, BTC-per-share for a ticker |
+| `calculate_mnav` | Live mNAV premium/discount — pulls live stock price + BTC price |
+| `parse_latest_filing` | Fetch the latest SEC 8-K or Metaplanet IR disclosure |
+
+### Tracked Companies (MVP)
+
+| Ticker | Company | Exchange | BTC Holdings |
+| :--- | :--- | :--- | ---: |
+| MSTR | Strategy (MicroStrategy) | NASDAQ | 528,185 BTC |
+| 3350.T | Metaplanet Inc. | TSE (Japan) | 4,206 BTC |
+| SMLR | Semler Scientific | NASDAQ | 3,192 BTC |
+| MARA | MARA Holdings | NASDAQ | 46,374 BTC |
+| RIOT | Riot Platforms | NASDAQ | 19,225 BTC |
+
+### Example Queries
+
+Once connected, ask your AI agent:
+
+- *"What is MSTR's current mNAV?"*
+- *"How many BTC does Metaplanet hold and what is it worth in KRW?"*
+- *"Show me all tracked Bitcoin treasury companies."*
+- *"What is MicroStrategy's latest SEC 8-K filing about Bitcoin?"*
+- *"Calculate the BTC-per-share for Semler Scientific."*
+
+### Roadmap
+
+- [ ] Add Korean mid-cap companies (DART filings)
+- [ ] Add STRC / STRK preferred stock yield tracking
+- [ ] L402 Lightning paywall for premium filing analysis
+- [ ] Automated baseline updates when new filings are detected
+
+---
+
+## Original bitcoin-mcp
 <!-- mcp-name: io.github.Bortlesboat/bitcoin-mcp -->
 
 Give any AI agent Bitcoin superpowers — fee intelligence, mempool analysis, and 49 tools. Zero config, one command.

@@ -1,4 +1,12 @@
-"""Bitcoin MCP Server — 49 tools for AI agents to query Bitcoin."""
+"""Treasury-MCP — Bitcoin network + Corporate Treasury tools for AI agents.
+
+Forked from Bortlesboat/bitcoin-mcp and extended with Corporate Treasury tools
+by Billy Jo (@bjunjo). Adds 4 tools for querying Bitcoin treasury companies:
+  - get_treasury_companies
+  - get_treasury_holdings
+  - calculate_mnav
+  - parse_latest_filing
+"""
 
 import argparse
 import json
@@ -19,17 +27,24 @@ from bitcoinlib_rpc.nextblock import analyze_next_block as _analyze_next_block
 from bitcoinlib_rpc.status import get_status as _get_status
 from bitcoinlib_rpc.transactions import analyze_transaction as _analyze_transaction
 from bitcoinlib_rpc.utils import fee_recommendation
+from bitcoin_mcp.treasury import (
+    tool_get_treasury_companies,
+    tool_get_treasury_holdings,
+    tool_calculate_mnav,
+    tool_parse_latest_filing,
+)
 
 logging.basicConfig(level=logging.INFO, stream=sys.stderr)
 logger = logging.getLogger("bitcoin-mcp")
 
 mcp = FastMCP(
-    "bitcoin",
+    "treasury-mcp",
     instructions=(
-        "Query and analyze the Bitcoin network. "
+        "Query and analyze the Bitcoin network AND corporate Bitcoin treasury companies. "
         "Works automatically with a local Bitcoin Core/Knots node or the free hosted Satoshi API — no configuration needed. "
-        "Provides mempool analysis, fee estimation, block inspection, "
-        "transaction decoding with inscription detection, and mining insights."
+        "Provides mempool analysis, fee estimation, block inspection, transaction decoding, "
+        "AND corporate treasury tools: BTC holdings, mNAV calculation, and SEC/EDGAR filing parsing "
+        "for companies like MicroStrategy (MSTR), Metaplanet (3350.T), Semler Scientific (SMLR), and more."
     ),
 )
 
@@ -1903,6 +1918,62 @@ def main():
     if args.port:
         mcp.settings.port = args.port
     mcp.run(transport=args.transport)
+
+
+# ============================================================
+# CORPORATE TREASURY TOOLS (Treasury-MCP extension)
+# ============================================================
+
+@mcp.tool()
+def get_treasury_companies() -> str:
+    """List all Bitcoin treasury companies tracked by Treasury-MCP.
+
+    Returns a table of all tracked companies with their ticker, exchange,
+    country, approximate BTC holdings, and last data update date.
+    """
+    return tool_get_treasury_companies()
+
+
+@mcp.tool()
+def get_treasury_holdings(ticker: str) -> str:
+    """Get detailed Bitcoin treasury holdings for a specific company.
+
+    Returns BTC holdings, average acquisition cost, total treasury value
+    in USD and KRW, BTC-per-share, and data source information.
+
+    Args:
+        ticker: Company ticker or key (e.g. 'MSTR', 'METAPLANET', 'SEMLER', 'MARA', 'RIOT')
+    """
+    return tool_get_treasury_holdings(ticker)
+
+
+@mcp.tool()
+def calculate_mnav(ticker: str) -> str:
+    """Calculate the live mNAV (Market Net Asset Value) premium or discount for a Bitcoin treasury company.
+
+    mNAV = Market Cap / Bitcoin Treasury Value.
+    mNAV > 1.0 means the market is paying a premium for the company's Bitcoin.
+    mNAV < 1.0 means the company is trading at a discount to its Bitcoin holdings.
+
+    Args:
+        ticker: Company ticker or key (e.g. 'MSTR', 'METAPLANET', 'SEMLER')
+    """
+    return tool_calculate_mnav(ticker)
+
+
+@mcp.tool()
+def parse_latest_filing(ticker: str) -> str:
+    """Fetch and parse the latest Bitcoin-related corporate filing for a treasury company.
+
+    For US companies: queries SEC EDGAR for the most recent 8-K filing mentioning Bitcoin.
+    For Metaplanet (Japan): scrapes the official IR page for the latest disclosure.
+
+    Returns a structured summary including recent filings and current baseline holdings.
+
+    Args:
+        ticker: Company ticker or key (e.g. 'MSTR', 'METAPLANET', 'SEMLER', 'MARA', 'RIOT')
+    """
+    return tool_parse_latest_filing(ticker)
 
 
 if __name__ == "__main__":

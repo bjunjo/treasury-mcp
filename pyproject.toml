@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "bitcoin-mcp"
+name = "treasury-mcp"
 version = "0.5.1"
-description = "MCP server for Bitcoin — 49 tools for AI agents to save money on fees. Zero config, works out of the box."
+description = "MCP server for Bitcoin network + Corporate Treasury data. 53 tools for AI agents. Fork of bitcoin-mcp with 4 new treasury tools: holdings, mNAV, and SEC/EDGAR filing parsing."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
-    { name = "Bortlesboat" },
+    { name = "Billy Jo", email = "billy@bjunjo.com" },
 ]
 keywords = ["bitcoin", "mcp", "model-context-protocol", "ai", "blockchain", "fee", "mempool", "rpc", "agent", "llm", "tool", "claude", "lightning", "node", "cryptocurrency", "fintech"]
 classifiers = [
